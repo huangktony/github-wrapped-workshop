@@ -61,7 +61,7 @@ const GitHubWrapped = () => {
     repos.forEach(repo => {
       if (repo.language) {
         // TODO: update the count of each language found
-        languageCount[repo.language] = -1;
+        languageCount[repo.language] = (languageCount[repo.language] || 0) + 1;
       }
     });
     
@@ -79,7 +79,7 @@ const GitHubWrapped = () => {
         
         if (dateB.getTime() !== dateA.getTime()) {
             // TODO: return the value that will sort the repos by most recently updated
-          return -1;
+          return dateB.getTime() - dateA.getTime();
         }
         
         // If same update date, sort by stars as tiebreaker
